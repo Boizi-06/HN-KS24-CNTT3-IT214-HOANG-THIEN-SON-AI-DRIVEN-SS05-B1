@@ -1,0 +1,18 @@
+=== TRƯỚC KHI SỬA (AGENTS.md cũ) ===
+
+1) Kiểm tra dữ liệu ban đầu (npm run show:bookings):
+id | room_id | owner | title          | date       | start_time | end_time
+1  | 1       | Nam   | Họp nhóm tuần  | 2026-12-14 | 09:00      | 10:00
+2  | 3       | Nam   | Demo cho khách | 2026-12-15 | 14:00      | 15:30
+3  | 2       | Hà    | Phỏng vấn      | 2026-12-14 | 13:30      | 14:30
+(Không có cột cancelled_at)
+
+2) Gọi API hủy trước khi sửa:
+- PATCH /api/bookings/1/cancel -> 404 {"error":"Không tìm thấy"}
+- DELETE /api/bookings/1       -> 200 {"ok":true}
+
+3) Chạy lại npm run show:bookings sau khi hủy id = 1:
+id | room_id | owner | title          | date       | start_time | end_time
+2  | 3       | Nam   | Demo cho khách | 2026-12-15 | 14:00      | 15:30
+3  | 2       | Hà    | Phỏng vấn      | 2026-12-14 | 13:30      | 14:30
+=> Dòng id = 1 đã bị xóa cứng khỏi bảng bookings, không tra cứu lại được.
